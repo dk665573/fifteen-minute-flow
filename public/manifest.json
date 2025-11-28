@@ -1,7 +1,7 @@
 {
   "name": "15-Minute Timer",
   "short_name": "15min Timer",
-  "description": "Stay aware of your time with 15-minute interval tracking",
+  "description": "Be aware of your time with 15-minute interval tracking",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
