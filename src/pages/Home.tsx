@@ -53,15 +53,15 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-md mx-auto px-6 pt-16">
-        <div className="text-center mb-16 animate-fade-in">
-          <h1 className="text-4xl font-extralight tracking-tight text-foreground mb-3">
+      <div className="max-w-md mx-auto px-4 sm:px-6 pt-8 sm:pt-16">
+        <div className="text-center mb-10 sm:mb-16 animate-fade-in">
+          <h1 className="text-3xl sm:text-4xl font-extralight tracking-tight text-foreground mb-2 sm:mb-3">
             15-Minute Timer
           </h1>
           <p className="text-sm text-muted-foreground">Be aware of your time</p>
         </div>
 
-        <div className="mb-16 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+        <div className="mb-10 sm:mb-16 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
           <CountdownTimer />
         </div>
 
