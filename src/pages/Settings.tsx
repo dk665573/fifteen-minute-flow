@@ -66,13 +66,15 @@ const Settings = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-md mx-auto px-6 pt-8">
-        <h1 className="text-2xl font-light text-foreground mb-8">Settings</h1>
+      <div className="max-w-md mx-auto px-6 pt-12">
+        <h1 className="text-3xl font-extralight tracking-tight text-foreground mb-10 animate-fade-in">
+          Settings
+        </h1>
 
-        <div className="space-y-6">
-          <div className="p-4 bg-card rounded-2xl border border-border">
-            <h2 className="text-base font-medium mb-4">Timeline Schedule</h2>
-            <p className="text-sm text-muted-foreground mb-4">
+        <div className="space-y-5">
+          <div className="p-6 glass-effect rounded-3xl border border-border/50 shadow-soft animate-fade-in-up">
+            <h2 className="text-base font-semibold mb-2">Timeline Schedule</h2>
+            <p className="text-sm text-muted-foreground mb-5">
               Set your active hours to customize your timeline view
             </p>
             
@@ -115,7 +117,10 @@ const Settings = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-card rounded-2xl border border-border">
+          <div 
+            className="flex items-center justify-between p-6 glass-effect rounded-3xl border border-border/50 shadow-soft animate-fade-in-up"
+            style={{ animationDelay: "0.1s" }}
+          >
             <div>
               <Label htmlFor="dark-mode" className="text-base font-medium">
                 Dark Mode
@@ -131,8 +136,11 @@ const Settings = () => {
             />
           </div>
 
-          <div className="p-4 bg-muted rounded-2xl">
-            <h2 className="text-sm font-medium text-foreground mb-2">About</h2>
+          <div 
+            className="p-6 bg-muted rounded-3xl animate-fade-in-up"
+            style={{ animationDelay: "0.2s" }}
+          >
+            <h2 className="text-sm font-semibold text-foreground mb-2">About</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               15-Minute Timer helps you stay aware of time by breaking your day into 
               15-minute blocks. Track your activities and build better time habits.
@@ -140,8 +148,11 @@ const Settings = () => {
             </p>
           </div>
 
-          <div className="p-4 bg-muted rounded-2xl">
-            <h2 className="text-sm font-medium text-foreground mb-2">Tips</h2>
+          <div 
+            className="p-6 bg-muted rounded-3xl animate-fade-in-up"
+            style={{ animationDelay: "0.3s" }}
+          >
+            <h2 className="text-sm font-semibold text-foreground mb-2">Tips</h2>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Enable notifications to stay on track</li>
               <li>• Tap any time block to add a label</li>
