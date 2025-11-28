@@ -4,8 +4,8 @@
   "description": "Be aware of your time with 15-minute interval tracking",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#00CED1",
+  "background_color": "#FFA200",
+  "theme_color": "#FFA200",
   "orientation": "portrait",
   "icons": [
     {
