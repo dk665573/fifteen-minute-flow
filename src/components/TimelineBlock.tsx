@@ -28,10 +28,10 @@ export const TimelineBlock = ({ block, onUpdate, isCurrentBlock }: TimelineBlock
 
   return (
     <div 
-      className={`group flex items-center gap-4 py-3.5 px-5 border-b border-border/50 transition-all duration-200 ${
+      className={`group flex items-center gap-4 py-4 px-5 border-b border-border transition-all duration-200 ${
         isCurrentBlock 
-          ? 'bg-timer-indigo-light/50' 
-          : 'hover:bg-muted/30'
+          ? 'bg-timer-turquoise-light border-l-2 border-l-primary' 
+          : 'hover:bg-neutral-50 hover:pl-6'
       }`}
       onClick={() => !isEditing && setIsEditing(true)}
       data-current={isCurrentBlock}
@@ -46,22 +46,22 @@ export const TimelineBlock = ({ block, onUpdate, isCurrentBlock }: TimelineBlock
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
           placeholder="Add label..."
-          className="flex-1 h-8 text-sm border-border focus:border-primary"
+          className="flex-1 h-9 text-sm border-primary/50 focus:border-primary shadow-sm"
           autoFocus
         />
       ) : (
         <div className="flex-1 text-sm">
           {block.label ? (
-            <span className="text-foreground">{block.label}</span>
+            <span className="text-foreground font-medium">{block.label}</span>
           ) : (
-            <span className="text-muted-foreground/50 group-hover:text-muted-foreground transition-colors">
-              Add label...
+            <span className="text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
+              Tap to add label
             </span>
           )}
         </div>
       )}
       {isCurrentBlock && (
-        <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0 animate-glow-pulse" />
+        <div className="w-2 h-2 rounded-full bg-primary flex-shrink-0 animate-glow-pulse" />
       )}
     </div>
   );
