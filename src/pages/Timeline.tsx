@@ -87,19 +87,19 @@ const Timeline = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-md mx-auto">
-        <div className="sticky top-0 glass-effect border-b border-border/50 z-10 shadow-soft animate-fade-in">
-          <div className="flex items-center justify-between px-5 py-5">
+        <div className="sticky top-0 glass-effect border-b border-border/30 z-10 animate-fade-in">
+          <div className="flex items-center justify-between px-5 py-4">
             <Button
               variant="ghost"
               size="icon"
               onClick={handlePrevDay}
-              className="rounded-full hover:bg-muted transition-all hover:scale-110"
+              className="rounded-full hover:bg-muted/50 transition-all"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
             
             <div className="text-center">
-              <h2 className="text-lg font-semibold text-foreground tracking-tight">
+              <h2 className="text-base font-semibold text-foreground">
                 {formatDate(selectedDate)}
               </h2>
               {!isToday && (
@@ -107,9 +107,9 @@ const Timeline = () => {
                   variant="ghost"
                   size="sm"
                   onClick={handleToday}
-                  className="text-xs text-primary h-6 px-3 mt-1 hover:bg-timer-turquoise-light rounded-full"
+                  className="text-xs text-primary h-6 px-3 mt-0.5 hover:bg-timer-indigo-light/50 rounded-full"
                 >
-                  Jump to Today
+                  Today
                 </Button>
               )}
             </div>
@@ -118,7 +118,7 @@ const Timeline = () => {
               variant="ghost"
               size="icon"
               onClick={handleNextDay}
-              className="rounded-full hover:bg-muted transition-all hover:scale-110"
+              className="rounded-full hover:bg-muted/50 transition-all"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>
