@@ -121,10 +121,17 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
+  html, body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
     font-variation-settings: "opsz" auto;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  
+  #root {
+    width: 100%;
+    overflow-x: hidden;
   }
   
   .glass-effect {
