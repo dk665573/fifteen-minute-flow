@@ -58,7 +58,7 @@ const Home = () => {
           <h1 className="text-4xl font-extralight tracking-tight text-foreground mb-3">
             15-Minute Timer
           </h1>
-          <p className="text-sm text-muted-foreground">Stay aware of your time</p>
+          <p className="text-sm text-muted-foreground">Be aware of your time</p>
         </div>
 
         <div className="mb-16 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
