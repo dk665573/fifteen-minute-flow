@@ -1,14 +1,24 @@
 import { BottomNav } from '@/components/BottomNav';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useEffect, useState } from 'react';
+import { getScheduleSettings, saveScheduleSettings } from '@/lib/storage';
+import { useToast } from '@/hooks/use-toast';
 
 const Settings = () => {
   const [darkMode, setDarkMode] = useState(false);
+  const [startHour, setStartHour] = useState(6);
+  const [endHour, setEndHour] = useState(20);
+  const { toast } = useToast();
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains('dark');
     setDarkMode(isDark);
+    
+    const settings = getScheduleSettings();
+    setStartHour(settings.startHour);
+    setEndHour(settings.endHour);
   }, []);
 
   const toggleDarkMode = () => {
@@ -16,12 +26,95 @@ const Settings = () => {
     setDarkMode(!darkMode);
   };
 
+  const handleStartHourChange = (value: string) => {
+    const newStart = parseInt(value);
+    if (newStart >= endHour) {
+      toast({
+        title: 'Invalid time range',
+        description: 'Start time must be before end time',
+        variant: 'destructive',
+      });
+      return;
+    }
+    setStartHour(newStart);
+    saveScheduleSettings({ startHour: newStart, endHour });
+    toast({
+      title: 'Schedule updated',
+      description: 'Your timeline will refresh with the new hours',
+    });
+  };
+
+  const handleEndHourChange = (value: string) => {
+    const newEnd = parseInt(value);
+    if (newEnd <= startHour) {
+      toast({
+        title: 'Invalid time range',
+        description: 'End time must be after start time',
+        variant: 'destructive',
+      });
+      return;
+    }
+    setEndHour(newEnd);
+    saveScheduleSettings({ startHour, endHour: newEnd });
+    toast({
+      title: 'Schedule updated',
+      description: 'Your timeline will refresh with the new hours',
+    });
+  };
+
+  const hours = Array.from({ length: 24 }, (_, i) => i);
+
   return (
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-md mx-auto px-6 pt-8">
         <h1 className="text-2xl font-light text-foreground mb-8">Settings</h1>
 
         <div className="space-y-6">
+          <div className="p-4 bg-card rounded-2xl border border-border">
+            <h2 className="text-base font-medium mb-4">Timeline Schedule</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Set your active hours to customize your timeline view
+            </p>
+            
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="start-hour" className="text-sm font-medium mb-2 block">
+                  Start Time
+                </Label>
+                <Select value={startHour.toString()} onValueChange={handleStartHourChange}>
+                  <SelectTrigger id="start-hour">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {hours.map(h => (
+                      <SelectItem key={h} value={h.toString()}>
+                        {h.toString().padStart(2, '0')}:00
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="end-hour" className="text-sm font-medium mb-2 block">
+                  End Time
+                </Label>
+                <Select value={endHour.toString()} onValueChange={handleEndHourChange}>
+                  <SelectTrigger id="end-hour">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {hours.map(h => (
+                      <SelectItem key={h} value={h.toString()}>
+                        {h.toString().padStart(2, '0')}:00
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </div>
+
           <div className="flex items-center justify-between p-4 bg-card rounded-2xl border border-border">
             <div>
               <Label htmlFor="dark-mode" className="text-base font-medium">
@@ -43,6 +136,7 @@ const Settings = () => {
             <p className="text-sm text-muted-foreground leading-relaxed">
               15-Minute Timer helps you stay aware of time by breaking your day into 
               15-minute blocks. Track your activities and build better time habits.
+              All your data is saved locally on your device.
             </p>
           </div>
 
@@ -53,6 +147,7 @@ const Settings = () => {
               <li>• Tap any time block to add a label</li>
               <li>• Swipe through days to view your history</li>
               <li>• Keep labels short and clear</li>
+              <li>• Adjust your schedule to match your work hours</li>
             </ul>
           </div>
         </div>
