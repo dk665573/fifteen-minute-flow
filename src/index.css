@@ -17,7 +17,7 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 174 72% 48%;
+    --primary: 180 100% 41%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 97%;
@@ -26,7 +26,7 @@ All colors MUST be HSL.
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 174 72% 48%;
+    --accent: 180 100% 41%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -34,13 +34,13 @@ All colors MUST be HSL.
 
     --border: 0 0% 92%;
     --input: 0 0% 92%;
-    --ring: 174 72% 48%;
+    --ring: 180 100% 41%;
 
     --radius: 1.25rem;
     
-    --timer-teal: 174 72% 48%;
-    --timer-teal-light: 174 60% 96%;
-    --timer-teal-glow: 174 72% 48%;
+    --timer-turquoise: 180 100% 41%;
+    --timer-turquoise-light: 180 100% 96%;
+    --timer-turquoise-glow: 180 100% 41%;
     
     --neutral-50: 0 0% 98%;
     --neutral-100: 0 0% 96%;
@@ -52,7 +52,7 @@ All colors MUST be HSL.
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-    --shadow-glow: 0 0 20px rgb(69 183 184 / 0.2);
+    --shadow-glow: 0 0 20px rgb(0 206 209 / 0.25);
   }
 
   .dark {
@@ -65,7 +65,7 @@ All colors MUST be HSL.
     --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 174 72% 48%;
+    --primary: 180 100% 41%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 14%;
@@ -74,7 +74,7 @@ All colors MUST be HSL.
     --muted: 0 0% 16%;
     --muted-foreground: 0 0% 65%;
 
-    --accent: 174 72% 48%;
+    --accent: 180 100% 41%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -82,11 +82,11 @@ All colors MUST be HSL.
 
     --border: 0 0% 18%;
     --input: 0 0% 18%;
-    --ring: 174 72% 48%;
+    --ring: 180 100% 41%;
     
-    --timer-teal: 174 72% 48%;
-    --timer-teal-light: 174 40% 18%;
-    --timer-teal-glow: 174 72% 48%;
+    --timer-turquoise: 180 100% 41%;
+    --timer-turquoise-light: 180 50% 18%;
+    --timer-turquoise-glow: 180 100% 41%;
     
     --neutral-50: 0 0% 14%;
     --neutral-100: 0 0% 16%;
@@ -98,7 +98,7 @@ All colors MUST be HSL.
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2);
-    --shadow-glow: 0 0 30px rgb(69 183 184 / 0.3);
+    --shadow-glow: 0 0 30px rgb(0 206 209 / 0.35);
   }
 }
 

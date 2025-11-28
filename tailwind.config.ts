@@ -48,8 +48,8 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         timer: {
-          teal: "hsl(var(--timer-teal))",
-          "teal-light": "hsl(var(--timer-teal-light))",
+          turquoise: "hsl(var(--timer-turquoise))",
+          "turquoise-light": "hsl(var(--timer-turquoise-light))",
         },
         neutral: {
           50: "hsl(var(--neutral-50))",
@@ -91,8 +91,8 @@ export default {
           "100%": { transform: "translateY(0)" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px rgb(69 183 184 / 0.2)" },
-          "50%": { boxShadow: "0 0 30px rgb(69 183 184 / 0.4)" },
+          "0%, 100%": { boxShadow: "0 0 20px rgb(0 206 209 / 0.25)" },
+          "50%": { boxShadow: "0 0 30px rgb(0 206 209 / 0.45)" },
         },
       },
       animation: {
