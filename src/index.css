@@ -8,83 +8,97 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 20%;
+    --background: 0 0% 99%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 20%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 20%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 24 100% 63%;
+    --primary: 24 95% 58%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 97%;
-    --secondary-foreground: 0 0% 20%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 0 0% 95%;
-    --muted-foreground: 0 0% 50%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 24 100% 63%;
+    --accent: 24 95% 58%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 24 100% 63%;
+    --border: 0 0% 92%;
+    --input: 0 0% 92%;
+    --ring: 24 95% 58%;
 
-    --radius: 1rem;
+    --radius: 1.25rem;
     
-    --timer-orange: 24 100% 63%;
-    --timer-orange-light: 24 100% 95%;
+    --timer-orange: 24 95% 58%;
+    --timer-orange-light: 24 100% 97%;
+    --timer-orange-glow: 24 100% 58%;
+    
     --neutral-50: 0 0% 98%;
-    --neutral-100: 0 0% 95%;
-    --neutral-200: 0 0% 90%;
+    --neutral-100: 0 0% 96%;
+    --neutral-200: 0 0% 92%;
     --neutral-700: 0 0% 40%;
     --neutral-800: 0 0% 25%;
-    --neutral-900: 0 0% 15%;
+    --neutral-900: 0 0% 10%;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+    --shadow-glow: 0 0 20px rgb(255 140 66 / 0.15);
   }
 
   .dark {
-    --background: 0 0% 10%;
-    --foreground: 0 0% 95%;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 24 100% 63%;
+    --primary: 24 95% 58%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 24 100% 63%;
+    --accent: 24 95% 58%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 24 100% 63%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 24 95% 58%;
     
-    --timer-orange: 24 100% 63%;
-    --timer-orange-light: 24 50% 20%;
-    --neutral-50: 0 0% 15%;
-    --neutral-100: 0 0% 18%;
-    --neutral-200: 0 0% 25%;
-    --neutral-700: 0 0% 70%;
-    --neutral-800: 0 0% 80%;
-    --neutral-900: 0 0% 95%;
+    --timer-orange: 24 95% 58%;
+    --timer-orange-light: 24 60% 18%;
+    --timer-orange-glow: 24 100% 58%;
+    
+    --neutral-50: 0 0% 14%;
+    --neutral-100: 0 0% 16%;
+    --neutral-200: 0 0% 22%;
+    --neutral-700: 0 0% 75%;
+    --neutral-800: 0 0% 85%;
+    --neutral-900: 0 0% 98%;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2);
+    --shadow-glow: 0 0 30px rgb(255 140 66 / 0.25);
   }
 }
 
@@ -94,6 +108,24 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: "opsz" auto;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-xl bg-background/80 border border-border/50;
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .shadow-elevated {
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
   }
 }

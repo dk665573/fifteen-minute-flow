@@ -53,22 +53,26 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-md mx-auto px-6 pt-12">
-        <div className="text-center mb-12">
-          <h1 className="text-3xl font-light text-foreground mb-2">15-Minute Timer</h1>
+      <div className="max-w-md mx-auto px-6 pt-16">
+        <div className="text-center mb-16 animate-fade-in">
+          <h1 className="text-4xl font-extralight tracking-tight text-foreground mb-3">
+            15-Minute Timer
+          </h1>
           <p className="text-sm text-muted-foreground">Stay aware of your time</p>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-16 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
           <CountdownTimer />
         </div>
 
-        <div className="flex justify-center">
+        <div className="flex justify-center animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
           <Button
             variant={notificationsEnabled ? "default" : "outline"}
             size="lg"
             onClick={toggleNotifications}
-            className="gap-2 rounded-full px-8"
+            className={`gap-2 rounded-full px-8 shadow-soft transition-all duration-300 hover:scale-105 ${
+              notificationsEnabled ? 'glow-effect' : ''
+            }`}
           >
             {notificationsEnabled ? (
               <>
@@ -84,8 +88,11 @@ const Home = () => {
           </Button>
         </div>
 
-        <div className="mt-16 p-6 bg-muted rounded-2xl">
-          <h2 className="text-sm font-medium text-foreground mb-2">How it works</h2>
+        <div 
+          className="mt-20 p-8 glass-effect rounded-3xl shadow-soft animate-fade-in-up" 
+          style={{ animationDelay: "0.3s" }}
+        >
+          <h2 className="text-base font-medium text-foreground mb-3">How it works</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Break your day into 15-minute blocks. Get notified every interval to stay aware 
             and track what you're working on. Simple, effective time management.

@@ -87,19 +87,19 @@ const Timeline = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-md mx-auto">
-        <div className="sticky top-0 bg-background border-b border-border z-10">
-          <div className="flex items-center justify-between px-4 py-4">
+        <div className="sticky top-0 glass-effect border-b border-border/50 z-10 shadow-soft animate-fade-in">
+          <div className="flex items-center justify-between px-5 py-5">
             <Button
               variant="ghost"
               size="icon"
               onClick={handlePrevDay}
-              className="rounded-full"
+              className="rounded-full hover:bg-muted transition-all hover:scale-110"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
             
             <div className="text-center">
-              <h2 className="text-lg font-medium text-foreground">
+              <h2 className="text-lg font-semibold text-foreground tracking-tight">
                 {formatDate(selectedDate)}
               </h2>
               {!isToday && (
@@ -107,7 +107,7 @@ const Timeline = () => {
                   variant="ghost"
                   size="sm"
                   onClick={handleToday}
-                  className="text-xs text-primary h-6 px-2 mt-1"
+                  className="text-xs text-primary h-6 px-3 mt-1 hover:bg-timer-orange-light rounded-full"
                 >
                   Jump to Today
                 </Button>
@@ -118,7 +118,7 @@ const Timeline = () => {
               variant="ghost"
               size="icon"
               onClick={handleNextDay}
-              className="rounded-full"
+              className="rounded-full hover:bg-muted transition-all hover:scale-110"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>
@@ -126,13 +126,18 @@ const Timeline = () => {
         </div>
 
         <div className="divide-y divide-border">
-          {dayData?.blocks.map((block) => (
-            <TimelineBlock
+          {dayData?.blocks.map((block, index) => (
+            <div
               key={block.time}
-              block={block}
-              onUpdate={handleBlockUpdate}
-              isCurrentBlock={isToday && block.time === currentBlock}
-            />
+              className="animate-fade-in"
+              style={{ animationDelay: `${index * 0.01}s` }}
+            >
+              <TimelineBlock
+                block={block}
+                onUpdate={handleBlockUpdate}
+                isCurrentBlock={isToday && block.time === currentBlock}
+              />
+            </div>
           ))}
         </div>
       </div>
