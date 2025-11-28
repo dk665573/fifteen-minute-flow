@@ -107,7 +107,7 @@ const Timeline = () => {
                   variant="ghost"
                   size="sm"
                   onClick={handleToday}
-                  className="text-xs text-primary h-6 px-3 mt-1 hover:bg-timer-orange-light rounded-full"
+                  className="text-xs text-primary h-6 px-3 mt-1 hover:bg-timer-teal-light rounded-full"
                 >
                   Jump to Today
                 </Button>

@@ -1,7 +1,8 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Capacitor } from '@capacitor/core';
 
-const NOTIFICATION_INTERVAL = 15 * 60 * 1000; // 15 minutes in milliseconds
+const NOTIFICATION_INTERVAL = 15 * 60; // 15 minutes in seconds
+const NOTIFICATION_ID = 1;
 
 export const requestNotificationPermission = async (): Promise<boolean> => {
   if (!Capacitor.isNativePlatform()) {
@@ -25,30 +26,47 @@ export const scheduleRepeatingNotification = async (): Promise<void> => {
   }
 
   try {
-    // Cancel any existing notifications
-    await LocalNotifications.cancel({ notifications: [{ id: 1 }] });
+    // Cancel any existing notifications first
+    await LocalNotifications.cancel({ notifications: [{ id: NOTIFICATION_ID }] });
 
-    // Schedule repeating notification
+    // Get current time
+    const now = new Date();
+    const currentMinutes = now.getMinutes();
+    const currentSeconds = now.getSeconds();
+    
+    // Calculate time until next 15-minute mark
+    const minutesToNext15 = 15 - (currentMinutes % 15);
+    const secondsToNext = (minutesToNext15 * 60) - currentSeconds;
+    
+    // Schedule first notification at the next 15-minute mark
+    const firstNotificationTime = new Date(now.getTime() + (secondsToNext * 1000));
+
+    // For iOS and Android, we need to schedule multiple notifications
+    // iOS limits repeating notifications, so we schedule the next 96 (24 hours worth)
+    const notifications = [];
+    for (let i = 0; i < 96; i++) {
+      const notificationTime = new Date(firstNotificationTime.getTime() + (i * NOTIFICATION_INTERVAL * 1000));
+      
+      notifications.push({
+        id: NOTIFICATION_ID + i,
+        title: '15 Minutes',
+        body: 'Time to log your activity',
+        schedule: { at: notificationTime },
+        sound: undefined,
+        attachments: undefined,
+        actionTypeId: '',
+        extra: null,
+      });
+    }
+
     await LocalNotifications.schedule({
-      notifications: [
-        {
-          id: 1,
-          title: '15 Minutes',
-          body: 'Time to log your activity',
-          schedule: {
-            repeats: true,
-            every: 'minute',
-            count: 900, // Approximate 15 minutes
-          },
-          sound: undefined,
-          smallIcon: 'ic_stat_icon_config_sample',
-        },
-      ],
+      notifications,
     });
 
-    console.log('Notification scheduled');
+    console.log(`Scheduled ${notifications.length} notifications starting at ${firstNotificationTime.toLocaleTimeString()}`);
   } catch (error) {
     console.error('Error scheduling notification:', error);
+    throw error;
   }
 };
 
@@ -58,8 +76,14 @@ export const cancelAllNotifications = async (): Promise<void> => {
   }
 
   try {
-    await LocalNotifications.cancel({ notifications: [{ id: 1 }] });
-    console.log('Notifications cancelled');
+    // Cancel all notifications (0-95 for the daily schedule)
+    const notificationsToCancel = [];
+    for (let i = 0; i < 96; i++) {
+      notificationsToCancel.push({ id: NOTIFICATION_ID + i });
+    }
+    
+    await LocalNotifications.cancel({ notifications: notificationsToCancel });
+    console.log('All notifications cancelled');
   } catch (error) {
     console.error('Error cancelling notifications:', error);
   }
