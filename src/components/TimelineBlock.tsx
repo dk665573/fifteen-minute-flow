@@ -32,6 +32,7 @@ export const TimelineBlock = ({ block, onUpdate, isCurrentBlock }: TimelineBlock
         isCurrentBlock ? 'bg-timer-orange-light' : 'hover:bg-neutral-50'
       }`}
       onClick={() => !isEditing && setIsEditing(true)}
+      data-current={isCurrentBlock}
     >
       <div className="text-sm font-medium text-muted-foreground w-16 flex-shrink-0">
         {block.time}

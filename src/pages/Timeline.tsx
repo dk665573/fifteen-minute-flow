@@ -14,6 +14,16 @@ const Timeline = () => {
     const dateStr = selectedDate.toISOString().split('T')[0];
     const data = loadDayData(dateStr);
     setDayData(data);
+    
+    // Scroll to current time block on mount for today
+    if (selectedDate.toDateString() === new Date().toDateString()) {
+      setTimeout(() => {
+        const currentBlockEl = document.querySelector('[data-current="true"]');
+        if (currentBlockEl) {
+          currentBlockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 100);
+    }
   }, [selectedDate]);
 
   useEffect(() => {
