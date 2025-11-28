@@ -1,7 +1,7 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'app.lovable.2d3a08e12e884203a5ff9bce8c8867fe',
+  appId: 'com.dk.fifteenminuteflow',
   appName: '15-Minute Timer',
   webDir: 'dist',
   server: {
