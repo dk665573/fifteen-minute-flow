@@ -48,8 +48,10 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         timer: {
-          turquoise: "hsl(var(--timer-turquoise))",
-          "turquoise-light": "hsl(var(--timer-turquoise-light))",
+          pink: "hsl(var(--timer-pink))",
+          "pink-light": "hsl(var(--timer-pink-light))",
+          orange: "hsl(var(--timer-orange))",
+          purple: "hsl(var(--timer-purple))",
         },
         neutral: {
           50: "hsl(var(--neutral-50))",
@@ -91,8 +93,12 @@ export default {
           "100%": { transform: "translateY(0)" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px rgb(0 206 209 / 0.25)" },
-          "50%": { boxShadow: "0 0 30px rgb(0 206 209 / 0.45)" },
+          "0%, 100%": { boxShadow: "0 0 25px rgb(254 4 171 / 0.4)" },
+          "50%": { boxShadow: "0 0 40px rgb(254 4 171 / 0.6)" },
+        },
+        "glow-pulse-orange": {
+          "0%, 100%": { boxShadow: "0 0 25px rgb(255 162 0 / 0.4)" },
+          "50%": { boxShadow: "0 0 40px rgb(255 162 0 / 0.6)" },
         },
       },
       animation: {
@@ -103,6 +109,7 @@ export default {
         "scale-in": "scale-in 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
         "glow-pulse": "glow-pulse 3s ease-in-out infinite",
+        "glow-pulse-orange": "glow-pulse-orange 3s ease-in-out infinite",
       },
     },
   },
