@@ -17,10 +17,10 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 326 98% 51%;
+    --primary: 38 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 100% 50%;
+    --secondary: 326 98% 51%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 96%;
@@ -34,15 +34,15 @@ All colors MUST be HSL.
 
     --border: 0 0% 92%;
     --input: 0 0% 92%;
-    --ring: 326 98% 51%;
+    --ring: 38 100% 50%;
 
     --radius: 1.25rem;
     
-    --timer-pink: 326 98% 51%;
-    --timer-pink-light: 326 98% 96%;
-    --timer-pink-glow: 326 98% 51%;
+    --timer-yellow: 38 100% 50%;
+    --timer-yellow-light: 38 100% 96%;
+    --timer-yellow-glow: 38 100% 50%;
     
-    --timer-orange: 38 100% 50%;
+    --timer-pink: 326 98% 51%;
     --timer-purple: 287 75% 14%;
     
     --neutral-50: 0 0% 98%;
@@ -52,14 +52,14 @@ All colors MUST be HSL.
     --neutral-800: 0 0% 25%;
     --neutral-900: 0 0% 10%;
     
-    --gradient-primary: linear-gradient(135deg, hsl(326 98% 51%), hsl(38 100% 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(12 100% 50%), hsl(326 98% 51%));
+    --gradient-primary: linear-gradient(135deg, hsl(38 100% 50%), hsl(12 100% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(326 98% 51%), hsl(38 100% 50%));
     
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-    --shadow-glow: 0 0 25px rgb(254 4 171 / 0.4);
-    --shadow-glow-orange: 0 0 25px rgb(255 162 0 / 0.4);
+    --shadow-glow: 0 0 25px rgb(255 162 0 / 0.4);
+    --shadow-glow-pink: 0 0 25px rgb(254 4 171 / 0.4);
   }
 
   .dark {
@@ -72,10 +72,10 @@ All colors MUST be HSL.
     --popover: 287 60% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 326 98% 51%;
+    --primary: 38 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 100% 50%;
+    --secondary: 326 98% 51%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 287 50% 16%;
@@ -89,13 +89,13 @@ All colors MUST be HSL.
 
     --border: 287 40% 18%;
     --input: 287 40% 18%;
-    --ring: 326 98% 51%;
+    --ring: 38 100% 50%;
+    
+    --timer-yellow: 38 100% 50%;
+    --timer-yellow-light: 38 60% 18%;
+    --timer-yellow-glow: 38 100% 50%;
     
     --timer-pink: 326 98% 51%;
-    --timer-pink-light: 326 60% 18%;
-    --timer-pink-glow: 326 98% 51%;
-    
-    --timer-orange: 38 100% 50%;
     --timer-purple: 287 75% 14%;
     
     --neutral-50: 287 50% 14%;
@@ -105,14 +105,14 @@ All colors MUST be HSL.
     --neutral-800: 0 0% 85%;
     --neutral-900: 0 0% 98%;
     
-    --gradient-primary: linear-gradient(135deg, hsl(326 98% 51%), hsl(38 100% 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(12 100% 50%), hsl(326 98% 51%));
+    --gradient-primary: linear-gradient(135deg, hsl(38 100% 50%), hsl(12 100% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(326 98% 51%), hsl(38 100% 50%));
     
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2);
-    --shadow-glow: 0 0 35px rgb(254 4 171 / 0.5);
-    --shadow-glow-orange: 0 0 35px rgb(255 162 0 / 0.5);
+    --shadow-glow: 0 0 35px rgb(255 162 0 / 0.5);
+    --shadow-glow-pink: 0 0 35px rgb(254 4 171 / 0.5);
   }
 }
 

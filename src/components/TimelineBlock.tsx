@@ -30,7 +30,7 @@ export const TimelineBlock = ({ block, onUpdate, isCurrentBlock }: TimelineBlock
     <div 
       className={`group flex items-center gap-4 py-4 px-5 border-b border-border transition-all duration-200 ${
         isCurrentBlock 
-          ? 'bg-timer-pink-light border-l-2 border-l-primary' 
+          ? 'bg-timer-yellow-light border-l-2 border-l-primary' 
           : 'hover:bg-neutral-50 hover:pl-6'
       }`}
       onClick={() => !isEditing && setIsEditing(true)}
