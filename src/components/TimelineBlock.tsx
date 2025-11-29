@@ -28,10 +28,10 @@ export const TimelineBlock = ({ block, onUpdate, isCurrentBlock }: TimelineBlock
 
   return (
     <div 
-      className={`group flex items-center gap-4 py-4 px-5 border-b border-border transition-all duration-200 ${
+      className={`group flex items-center gap-4 py-4 px-5 border-b transition-all duration-200 ${
         isCurrentBlock 
-          ? 'bg-timer-yellow-light border-l-2 border-l-primary' 
-          : 'hover:bg-neutral-50 hover:pl-6'
+          ? 'bg-timer-turquoise-light border-l-4 border-l-primary border-b-border' 
+          : 'border-border hover:bg-neutral-50 hover:pl-6'
       }`}
       onClick={() => !isEditing && setIsEditing(true)}
       data-current={isCurrentBlock}
