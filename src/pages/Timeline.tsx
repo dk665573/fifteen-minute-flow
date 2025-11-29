@@ -87,7 +87,7 @@ const Timeline = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-md mx-auto">
-        <div className="sticky top-0 glass-effect border-b border-border/50 z-10 shadow-soft animate-fade-in">
+        <div className="sticky top-0 glass-effect border-b border-border/50 z-10 shadow-soft animate-fade-in pt-8 sm:pt-12">
           <div className="flex items-center justify-between px-5 py-5">
             <Button
               variant="ghost"
