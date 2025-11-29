@@ -13,7 +13,16 @@ const Settings = () => {
   const { toast } = useToast();
 
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains('dark');
+    // Check localStorage first for theme preference
+    const savedTheme = localStorage.getItem('theme');
+    const isDark = savedTheme === 'dark' || 
+      (!savedTheme && document.documentElement.classList.contains('dark'));
+    
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     setDarkMode(isDark);
     
     const settings = getScheduleSettings();
@@ -22,8 +31,17 @@ const Settings = () => {
   }, []);
 
   const toggleDarkMode = () => {
-    document.documentElement.classList.toggle('dark');
-    setDarkMode(!darkMode);
+    const newDarkMode = !darkMode;
+    
+    if (newDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+    
+    setDarkMode(newDarkMode);
   };
 
   const handleStartHourChange = (value: string) => {
