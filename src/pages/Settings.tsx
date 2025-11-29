@@ -84,7 +84,7 @@ const Settings = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-md mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+      <div className="max-w-md mx-auto px-4 sm:px-6 pt-12 sm:pt-20">
         <h1 className="text-3xl font-extralight tracking-tight text-foreground mb-10 animate-fade-in">
           Settings
         </h1>
