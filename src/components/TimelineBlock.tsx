@@ -46,7 +46,7 @@ export const TimelineBlock = ({ block, onUpdate, isCurrentBlock }: TimelineBlock
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
           placeholder="Add label..."
-          className="flex-1 h-9 text-sm border-primary/50 focus:border-primary shadow-sm"
+          className="flex-1 h-9 text-sm border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-0 shadow-sm"
           autoFocus
         />
       ) : (
